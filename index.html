@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kartenspiel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="setup-container">
+        <h1>Kartenspiel</h1>
+        <form id="setup-form">
+            <label for="playerName">Spielername:</label>
+            <input type="text" id="playerName" required>
+            <label for="playerCount">Anzahl der Spieler:</label>
+            <select id="playerCount">
+                <option value="2" selected>2 Spieler</option>
+                <option value="4">4 Spieler</option>
+            </select>
+            <button type="submit">Spiel starten</button>
+        </form>
+    </div>
+
+    <div id="game-container" style="display: none;">
+        <div class="opponent-hands"></div>
+        <div class="middle-container">
+            <div class="deck-indicator">
+                <div class="card deck-card"></div>
+            </div>
+            <div class="middle"></div>
+        </div>
+        <div class="hand-container">
+            <div class="hand-and-button">
+                <div class="hand"></div>
+                <button id="collect-button">Spielzug ausführen</button>
+            </div>
+            <div class="controls">
+                <div class="sammelstapel">
+                    <div class="card sammelstapel-card"></div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="overlay-content"></div>
+        </div>
+        <div class="scoreboard"></div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

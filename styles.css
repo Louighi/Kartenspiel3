@@ -1,0 +1,232 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b6623;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#setup-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+#setup-form {
+    display: inline-block;
+    text-align: left;
+}
+
+#setup-form label {
+    display: block;
+    margin-top: 10px;
+}
+
+#setup-form input, #setup-form select {
+    width: 200px;
+    padding: 5px;
+}
+
+#setup-form button {
+    margin-top: 20px;
+    padding: 10px 20px;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.card {
+    width: 80px;
+    height: 120px;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+}
+
+.hand-container {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.hand-and-button {
+    display: flex;
+    align-items: center;
+}
+
+.hand {
+    display: flex;
+    position: relative;
+}
+
+.hand .card {
+    margin-left: -10px; /* Leichte Überlappung */
+}
+
+.hand .card:first-child {
+    margin-left: 0;
+}
+
+.hand .card:hover {
+    transform: translateY(-20px);
+    z-index: 1;
+}
+
+#collect-button {
+    margin-left: 20px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.sammelstapel {
+    position: relative;
+}
+
+.sammelstapel-card {
+    width: 80px;
+    height: 120px;
+    background-image: url('assets/card_images/Gray_back.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5px;
+}
+
+.middle-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.deck-indicator {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.deck-indicator .deck-card {
+    width: 80px;
+    height: 120px;
+    background-image: url('assets/card_images/Gray_back.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5px;
+}
+
+.middle {
+    display: flex;
+    justify-content: center;
+}
+
+.middle .card {
+    margin-left: -10px;
+}
+
+.middle .card:first-child {
+    margin-left: 0;
+}
+
+.opponent-hands {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.opponent-hand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.opponent-hand .name {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.opponent-hand .hand {
+    display: flex;
+}
+
+.opponent-hand .hand .card {
+    margin-left: -30px;
+}
+
+.opponent-hand .hand .card:first-child {
+    margin-left: 0;
+}
+
+.scoreboard {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.overlay-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    color: black;
+}
+
+.highlight {
+    border: 2px solid yellow;
+}
+
+.collected-cards {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    opacity: 0;
+    transition: opacity 0.5s;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.collected-cards.visible {
+    opacity: 1;
+}
+
+.collected-cards .card {
+    margin: 0 5px;
+}
+
